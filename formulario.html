@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de Usuarios | Formulario</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <!-- Biblioteca clásica: debe estar disponible antes del módulo ES. -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script type="module" src="js/main-formulario.js"></script>
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor">
+      <p class="etiqueta">Desarrollo Web en Entorno Cliente · 2.º DAW</p>
+      <h1>Panel de Usuarios</h1>
+      <p>Sprint 5 · Gestión de usuario (POST / PUT)</p>
+    </div>
+  </header>
+  <main class="contenedor">
+    <section aria-labelledby="titulo-formulario" class="panel panel-estrecho">
+      <div class="encabezado-panel">
+        <div>
+          <h2 id="titulo-formulario">Nuevo usuario</h2>
+          <p>Reutilización del mismo formulario para alta (POST) y edición (PUT).</p>
+        </div>
+        <a href="tabla.html" class="boton boton-secundario">Volver al listado</a>
+      </div>
+
+      <p id="estado-formulario" class="estado" role="status" aria-live="polite">Modo creación: completad los campos.</p>
+
+      <!-- novalidate permite delegar la comprobación en checkValidity() y reportValidity() desde el controlador -->
+      <form id="formulario-usuario" class="formulario-usuario" novalidate>
+        <input type="hidden" id="usuario-id" name="id" value="">
+
+        <div class="campo-formulario">
+          <label for="usuario-nombre">Nombre completo</label>
+          <input type="text" id="usuario-nombre" name="name" required minlength="2" placeholder="Ej. Ada Lovelace">
+        </div>
+
+        <div class="campo-formulario">
+          <label for="usuario-username">Nombre de usuario</label>
+          <input type="text" id="usuario-username" name="username" required minlength="2" placeholder="Ej. alovelace">
+        </div>
+
+        <div class="campo-formulario">
+          <label for="usuario-email">Correo electrónico</label>
+          <input type="email" id="usuario-email" name="email" required placeholder="Ej. ada@ejemplo.com">
+        </div>
+
+        <div class="campo-formulario">
+          <label for="usuario-telefono">Teléfono</label>
+          <input type="tel" id="usuario-telefono" name="phone" required minlength="5" placeholder="Ej. 600-123-456">
+        </div>
+
+        <div class="campo-formulario">
+          <label for="usuario-ciudad">Ciudad</label>
+          <input type="text" id="usuario-ciudad" name="city" required minlength="2" placeholder="Ej. Madrid">
+        </div>
+
+        <div class="acciones-formulario">
+          <button id="boton-guardar" class="boton boton-primario" type="submit">Guardar usuario</button>
+          <a id="boton-cancelar" href="tabla.html" class="boton boton-secundario">Cancelar</a>
+        </div>
+      </form>
+
+      <p class="nota">JSONPlaceholder valida y responde con 201 Created (POST) o 200 OK (PUT), pero no persiste los cambios en su servidor.</p>
+    </section>
+  </main>
+</body>
+</html>

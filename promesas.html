@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de Usuarios | Concurrencia y CRUD</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <!-- Biblioteca clásica: debe estar disponible antes del módulo ES. -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script type="module" src="js/main-s2.js"></script>
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor">
+      <p class="etiqueta">Desarrollo Web en Entorno Cliente · 2.º DAW</p>
+      <h1>Panel de Usuarios</h1>
+      <p>Sprint 5 · Concurrencia con Promise.all y acciones CRUD</p>
+    </div>
+  </header>
+  <main class="contenedor">
+    <section aria-labelledby="titulo-usuarios" class="panel">
+      <div class="encabezado-panel">
+        <div>
+          <h2 id="titulo-usuarios">Usuarios y publicaciones</h2>
+          <p>Datos de prueba obtenidos de JSONPlaceholder. No se almacenan cambios.</p>
+        </div>
+        <div class="acciones-panel">
+          <a href="formulario.html" class="boton boton-primario">Nuevo usuario</a>
+          <button id="boton-recargar" class="boton boton-secundario" type="button">Volver a cargar</button>
+        </div>
+      </div>
+      <p id="estado-carga" class="estado" role="status" aria-live="polite">Preparando la petición…</p>
+      <div class="tabla-contenedor">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Nombre</th>
+              <th scope="col">Usuario</th>
+              <th scope="col">Email</th>
+              <th scope="col">Teléfono</th>
+              <th scope="col">Ciudad</th>
+              <th scope="col">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpo-tabla">
+            <tr><td colspan="6">Aquí aparecerán los usuarios...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <section aria-labelledby="titulo-posts">
+        <h2 id="titulo-posts">Publicaciones recientes</h2>
+        <p id="estado-posts" role="status">Pendientes de cargar...</p>
+        <ul id="lista-posts"></ul>
+      </section>
+      <p class="nota">CRUD sobre API simulada: Nuevo usuario (POST), Editar (GET + PUT) y Borrar (DELETE). Al recargar se restauran los datos originales.</p>
+    </section>
+  </main>
+</body>
+</html>
