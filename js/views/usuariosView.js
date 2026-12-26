@@ -4,6 +4,8 @@
  * y delegar eventos de usuario entregando únicamente datos primitivos (`id`) al controlador.
  */
 
+import { prepararEdicion } from "../controllers/usuariosController.js";
+
 function crearCelda(fila, contenido) {
   const celda = document.createElement("td");
   celda.textContent = contenido ?? ""; // Datos externos siempre como TEXTO, nunca HTML.
@@ -30,14 +32,15 @@ export function pintarFilaUsuario(usuario) {
   ["Editar", "Borrar"].forEach(function (texto) {
     const boton = document.createElement("button");
     boton.type = "button";
-    boton.className = texto === "Editar"
-      ? "boton boton-secundario boton-pequeno btn-editar"
-      : "boton boton-peligro boton-pequeno btn-borrar";
+    boton.className =
+      texto === "Editar"
+        ? "boton boton-secundario boton-pequeno btn-editar"
+        : "boton boton-peligro boton-pequeno btn-borrar";
     boton.textContent = texto;
     boton.dataset.id = String(usuario.id);
     // TODO (Sprint 5 - Fase 3): Habilitar el botón "Editar" eliminando la siguiente línea
     // una vez implementada la navegación en `prepararEdicion(id)`.
-    boton.disabled = texto === "Editar";
+
     acciones.appendChild(boton);
   });
   fila.appendChild(acciones);
@@ -86,9 +89,10 @@ export function bloquearRecarga(bloqueado) {
 export function escucharAcciones(alBorrar, alEditar) {
   const cuerpo = document.getElementById("cuerpo-tabla");
   cuerpo.addEventListener("click", function (evento) {
-    const boton = evento.target instanceof Element
-      ? evento.target.closest("button.btn-borrar, button.btn-editar")
-      : null;
+    const boton =
+      evento.target instanceof Element
+        ? evento.target.closest("button.btn-borrar, button.btn-editar")
+        : null;
     if (!boton || !cuerpo.contains(boton) || boton.disabled) return;
 
     const id = Number(boton.dataset.id);
@@ -112,9 +116,13 @@ export function escucharAcciones(alBorrar, alEditar) {
 export function bloquearAcciones(bloqueado) {
   // TODO (Sprint 5 - Fase 3): Cuando "Editar" esté activo, incluir también
   // `#cuerpo-tabla button.btn-editar` en el selector para evitar navegar durante un DELETE.
-  document.querySelectorAll("#cuerpo-tabla button.btn-borrar").forEach(function (boton) {
-    boton.disabled = Boolean(bloqueado);
-  });
+  document
+    .querySelectorAll(
+      "#cuerpo-tabla button.btn-borrar, #cuerpo-tabla button.btn-editar",
+    )
+    .forEach(function (boton) {
+      boton.disabled = Boolean(bloqueado);
+    });
 }
 
 export function quitarUsuario(id) {

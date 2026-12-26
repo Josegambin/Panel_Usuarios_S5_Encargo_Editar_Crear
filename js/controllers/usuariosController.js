@@ -9,7 +9,7 @@ import {
   mostrarEstado,
   bloquearRecarga,
   bloquearAcciones,
-  quitarUsuario
+  quitarUsuario,
 } from "../views/usuariosView.js";
 import { obtenerUsuarios, borrarUsuario } from "../services/usuariosService.js";
 
@@ -50,6 +50,11 @@ export async function cargarUsuarios() {
  */
 export function prepararEdicion(id) {
   // TODO (Sprint 5 - Fase 3): Validar `id` y redirigir a `formulario.html?id=${encodeURIComponent(id)}`.
+  if (Number.isSafeInteger(id) && id > 0) {
+    window.location.href = `formulario.html?id=${encodeURIComponent(id)}`;
+  } else {
+    console.error("Identificador no válido para edición:", id);
+  }
 }
 
 // Bandera de exclusión mutua para evitar borrados simultáneos.
@@ -71,7 +76,7 @@ export async function confirmarYBorrar(id) {
     const aceptado = await confirmar(
       "¿Borrar este usuario?",
       "Se solicitará su eliminación (API de prueba).",
-      "Sí, borrar"
+      "Sí, borrar",
     );
     if (!aceptado) return;
     await borrarUsuario(id);
@@ -92,7 +97,11 @@ export async function confirmarYBorrar(id) {
   }
 
   try {
-    await informar("Borrado", "Eliminación simulada. Al recargar reaparecerá el usuario.", "success");
+    await informar(
+      "Borrado",
+      "Eliminación simulada. Al recargar reaparecerá el usuario.",
+      "success",
+    );
   } catch (error) {
     console.error(error);
   }
