@@ -99,17 +99,17 @@ Sigue este orden recomendado para construir y probar la funcionalidad de forma i
 
 Antes de dar por terminado el encargo, verifica todos estos escenarios con **DevTools (`F12`)** abierto:
 
-| Escenario | Acción de prueba | Resultado esperado |
-| :--- | :--- | :--- |
-| **1. Navegación a edición** | Pulsar **Editar** en el usuario `id=3` desde `tabla.html` o `promesas.html`. | Navega a `formulario.html?id=3`. |
-| **2. Precarga (`GET /:id`)** | Observar **Network → Fetch/XHR** al abrir `formulario.html?id=3`. | Petición `GET /users/3` (`200 OK`). El título cambia a *"Editar usuario"*, `#usuario-id` vale `"3"` y la ciudad muestra `"McKenziehaven"`. |
-| **3. Modo creación** | Pulsar **Nuevo usuario** desde `tabla.html` (`formulario.html` sin `?id`). | No se lanza ninguna petición `GET`. El título es *"Nuevo usuario"* y los campos están vacíos. |
-| **4. Validación HTML5** | Dejar el email vacío o escribir `usuario-sin-arroba` y pulsar **Guardar usuario**. | Aparece el aviso nativo del navegador sin enviar ninguna petición HTTP. |
-| **5. Alta (`POST`)** | Rellenar todos los campos en modo creación y pulsar **Guardar usuario**. | En **Network**: petición `POST /users` (`201 Created`), cabecera `Content-Type: application/json`, Payload con `address.city`, alerta de éxito y vuelta a `tabla.html`. |
-| **6. Edición (`PUT`)** | Editar el usuario `id=3`, cambiar su nombre y pulsar **Guardar usuario**. | En **Network**: petición `PUT /users/3` (`200 OK`) con el JSON actualizado en Payload, alerta de éxito y vuelta a `tabla.html`. |
-| **7. ID inexistente (`404`)** | Abrir manualmente `formulario.html?id=999`. | `GET /users/999` devuelve `404`, aparece alerta de error y redirige automáticamente a `tabla.html`. |
-| **8. Fallo de red / doble clic** | Activar *Offline* al guardar o usar *Slow 4G* haciendo clic repetido en *Guardar*. | En *Offline* informa del error y desbloquea inputs; en *Slow 4G* se envía **una única** petición HTTP. |
-| **9. Regresión Sprint 4** | Probar **Borrar** y **Volver a cargar** en `tabla.html` y `promesas.html`. | El borrado sigue funcionando sin errores y durante el borrado también se bloquean los botones *Editar*. |
+| Escenario                        | Acción de prueba                                                                   | Resultado esperado                                                                                                                                                      |
+| :------------------------------- | :--------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **1. Navegación a edición**      | Pulsar **Editar** en el usuario `id=3` desde `tabla.html` o `promesas.html`.       | Navega a `formulario.html?id=3`.                                                                                                                                        |
+| **2. Precarga (`GET /:id`)**     | Observar **Network → Fetch/XHR** al abrir `formulario.html?id=3`.                  | Petición `GET /users/3` (`200 OK`). El título cambia a *"Editar usuario"*, `#usuario-id` vale `"3"` y la ciudad muestra `"McKenziehaven"`.                              |
+| **3. Modo creación**             | Pulsar **Nuevo usuario** desde `tabla.html` (`formulario.html` sin `?id`).         | No se lanza ninguna petición `GET`. El título es *"Nuevo usuario"* y los campos están vacíos.                                                                           |
+| **4. Validación HTML5**          | Dejar el email vacío o escribir `usuario-sin-arroba` y pulsar **Guardar usuario**. | Aparece el aviso nativo del navegador sin enviar ninguna petición HTTP.                                                                                                 |
+| **5. Alta (`POST`)**             | Rellenar todos los campos en modo creación y pulsar **Guardar usuario**.           | En **Network**: petición `POST /users` (`201 Created`), cabecera `Content-Type: application/json`, Payload con `address.city`, alerta de éxito y vuelta a `tabla.html`. |
+| **6. Edición (`PUT`)**           | Editar el usuario `id=3`, cambiar su nombre y pulsar **Guardar usuario**.          | En **Network**: petición `PUT /users/3` (`200 OK`) con el JSON actualizado en Payload, alerta de éxito y vuelta a `tabla.html`.                                         |
+| **7. ID inexistente (`404`)**    | Abrir manualmente `formulario.html?id=999`.                                        | `GET /users/999` devuelve `404`, aparece alerta de error y redirige automáticamente a `tabla.html`.                                                                     |
+| **8. Fallo de red / doble clic** | Activar *Offline* al guardar o usar *Slow 4G* haciendo clic repetido en *Guardar*. | En *Offline* informa del error y desbloquea inputs; en *Slow 4G* se envía **una única** petición HTTP.                                                                  |
+| **9. Regresión Sprint 4**        | Probar **Borrar** y **Volver a cargar** en `tabla.html` y `promesas.html`.         | El borrado sigue funcionando sin errores y durante el borrado también se bloquean los botones *Editar*.                                                                 |
 
 ---
 
@@ -119,12 +119,12 @@ Junto con tu código completado (y el documento `decision-cdn-local.md` basado e
 
 1. **Inspección de red (`Network` → `Headers` y `Payload`):**
    * Al guardar cambios sobre el usuario `id = 3` en `formulario.html?id=3`, ¿qué método HTTP, URL exacta, código de estado y cabecera `Content-Type` se envían? ¿Cómo aparece estructurado el campo ciudad dentro del `Payload`?
-   * **Respuesta:** *(escribe aquí tu observación)*
+   * **Respuesta:** *Se usa el metodo PUT. URL -> `https://typicode.com` y codigo 200 - ok. Cabecera -> Content-Type: application/json. El campo ciudad parace anidada como propiedad dentro del objeto address.*
 
-2. **Reutilización de formulario (`Elements` / `Sources`):**
+1. **Reutilización de formulario (`Elements` / `Sources`):**
    * ¿Qué papel cumple `<input type="hidden" id="usuario-id">` para que `manejarEnvioFormulario` distinga entre una operación de alta (`POST`) y una de actualización (`PUT`)?
-   * **Respuesta:** *(escribe aquí tu explicación)*
+   * **Respuesta:** *Es un campo oculot que se rellena con id al modifica o se queda vacio al crear. Con el comprobamos si mostramos editar o crear usuario.*
 
-3. **Arquitectura y validación HTML5:**
+2. **Arquitectura y validación HTML5:**
    * ¿Por qué `formulario.html` incluye el atributo `novalidate` en `<form>` mientras que `formularioController.js` invoca `formulario.checkValidity()` y `formulario.reportValidity()` antes de llamar al servicio?
-   * **Respuesta:** *(escribe aquí tu justificación técnica)*
+   * **Respuesta:** *novalidate desactiva la validacion para el envio y el reportValidity() para restricciones y alertas accesibles pero sin deterne la ejecucion.*

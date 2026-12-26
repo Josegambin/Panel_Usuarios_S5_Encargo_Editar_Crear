@@ -40,7 +40,7 @@ export function pintarFilaUsuario(usuario) {
     boton.dataset.id = String(usuario.id);
     // TODO (Sprint 5 - Fase 3): Habilitar el botón "Editar" eliminando la siguiente línea
     // una vez implementada la navegación en `prepararEdicion(id)`.
-
+    // boton.disabled = texto === "Editar";
     acciones.appendChild(boton);
   });
   fila.appendChild(acciones);

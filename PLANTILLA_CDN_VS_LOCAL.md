@@ -3,20 +3,27 @@
 > **Instrucciones para el alumnado:** Completad cada apartado con vuestra propia argumentación técnica (sin copiar literalmente los apuntes). Guardad este archivo en la raíz de vuestra entrega como `decision-cdn-local.md`.
 
 ## 1. Carga mediante CDN (Content Delivery Network)
+
 ### Ventajas
-- *(Explicad al menos 2 ventajas técnicas)*
+
+    *Reduce tiempo de espera de la app cargando los ficheros externos*
 
 ### Desventajas y riesgos
-- *(Explicad al menos 2 inconvenientes o riesgos técnicos: disponibilidad, aislamiento de caché, SRI, CSP...)*
+
+    *la app depende de ciertos ficheros para su funcionamiento.*
 
 ## 2. Alojamiento en local (carpeta `/lib` o gestor de paquetes)
+
 ### Ventajas
-- *(Explicad al menos 2 ventajas técnicas)*
+
+     *no dependemos de ningun fichero externo.*
 
 ### Desventajas
-- *(Explicad al menos 2 inconvenientes técnicos)*
+
+- *hay que gestionarlo manualmente las bibliotecas. Aumentea el tamaño de la app.*
 
 ## 3. Decisión arquitectónica para el Panel de Usuarios
-Para este proyecto hemos optado por ... porque ...
+
+Para este proyecto hemos optado por cargar la biblioteca desde un CDN (jsDelivr) porque simplifica la configuración sin necesidad de descargar archivos en local, aunque en un entorno real de producción fijaríamos la versión exacta (@11.26.33) y aplicaríamos SRI y CSP para evitar que se ejecute código externo manipulado.
 
 *(Añadid también qué medidas aplicaríais en un entorno real de producción: fijación de versión exacta, SRI y CSP).*

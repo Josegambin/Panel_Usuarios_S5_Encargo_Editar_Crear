@@ -140,6 +140,13 @@ export async function manejarEnvioFormulario(evento) {
   }
 }
 
+/**
+ * Redirige al usuario de vuelta a la vista de listado desde la que accedió al formulario
+ * (`promesas.html` o `tabla.html`), comprobando el parámetro `?origen=promesas` en la URL
+ * o, en su defecto, la cabecera `document.referrer`.
+ *
+ * @returns {void}
+ */
 function volverAlListado() {
   const origen = new URLSearchParams(window.location.search).get("origen");
   if (origen === "promesas" || document.referrer.includes("promesas.html")) {
