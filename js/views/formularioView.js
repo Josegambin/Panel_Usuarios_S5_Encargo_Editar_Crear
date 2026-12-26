@@ -14,6 +14,14 @@
 export function establecerModoEdicion(id) {
   // TODO (Sprint 5 - Fase 2): Cambiar `textContent` de `#titulo-formulario` a "Editar usuario"
   // y asignar `String(id)` al `.value` de `#usuario-id`.
+
+  if (id !== undefined && id !== null) {
+    document.getElementById("titulo-formulario").textContent = "Editar usuario";
+    document.getElementById("usuario-id").value = String(id);
+  } else {
+    document.getElementById("titulo-formulario").textContent = "Crear usuario";
+    document.getElementById("usuario-id").value = "";
+  }
 }
 
 /**
@@ -26,6 +34,15 @@ export function establecerModoEdicion(id) {
 export function rellenarCamposFormulario(usuario) {
   // TODO (Sprint 5 - Fase 2): Volcar en `.value` los campos `#usuario-nombre`, `#usuario-username`,
   // `#usuario-email`, `#usuario-telefono` y `#usuario-ciudad` usando `?? ""` como respaldo.
+
+  if (usuario && typeof usuario === "object") {
+    document.getElementById("usuario-nombre").value = usuario.name ?? "";
+    document.getElementById("usuario-username").value = usuario.username ?? "";
+    document.getElementById("usuario-email").value = usuario.email ?? "";
+    document.getElementById("usuario-telefono").value = usuario.phone ?? "";
+    document.getElementById("usuario-ciudad").value =
+      usuario.address?.city ?? "";
+  }
 }
 
 /**
@@ -36,6 +53,11 @@ export function rellenarCamposFormulario(usuario) {
  */
 export function leerIdOculto() {
   // TODO (Sprint 5 - Fase 2): Devolver `document.getElementById("usuario-id").value.trim()`.
+
+  if (document.getElementById("usuario-id")) {
+    return document.getElementById("usuario-id").value.trim();
+  }
+  return "";
 }
 
 /**
@@ -47,6 +69,20 @@ export function leerIdOculto() {
 export function leerDatosFormulario() {
   // TODO (Sprint 5 - Fase 2): Leer `#usuario-nombre`, `#usuario-username`, `#usuario-email`,
   // `#usuario-telefono` y `#usuario-ciudad` devolviendo `{ name, username, email, phone, address: { city } }`.
+
+  const name = document.getElementById("usuario-nombre").value.trim();
+  const username = document.getElementById("usuario-username").value.trim();
+  const email = document.getElementById("usuario-email").value.trim();
+  const phone = document.getElementById("usuario-telefono").value.trim();
+  const city = document.getElementById("usuario-ciudad").value.trim();
+
+  return {
+    name,
+    username,
+    email,
+    phone,
+    address: { city },
+  };
 }
 
 /**
@@ -57,6 +93,7 @@ export function leerDatosFormulario() {
  */
 export function mostrarEstadoFormulario(texto) {
   // TODO (Sprint 5 - Fase 2): Actualizar `textContent` de `#estado-formulario`.
+  document.getElementById("estado-formulario").textContent = texto;
 }
 
 /**
@@ -69,4 +106,10 @@ export function mostrarEstadoFormulario(texto) {
 export function bloquearFormulario(bloqueado) {
   // TODO (Sprint 5 - Fase 2): Recorrer `input, button` dentro de `#formulario-usuario`
   // y establecer `control.disabled = Boolean(bloqueado)`.
+  const controles = document.querySelectorAll(
+    "#formulario-usuario input, #formulario-usuario button",
+  );
+  controles.forEach((control) => {
+    control.disabled = Boolean(bloqueado);
+  });
 }
