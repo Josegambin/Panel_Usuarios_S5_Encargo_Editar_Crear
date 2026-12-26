@@ -3,7 +3,11 @@
  * Orquesta la detección de modo (creación vs. edición mediante `URLSearchParams`),
  * la precarga asíncrona (`GET /users/{id}`) y el envío (`POST /users` o `PUT /users/{id}`).
  */
-import { obtenerUsuarioPorId, crearUsuario, actualizarUsuario } from "../services/usuariosService.js";
+import {
+  obtenerUsuarioPorId,
+  crearUsuario,
+  actualizarUsuario,
+} from "../services/usuariosService.js";
 import { informar } from "../views/alertasView.js";
 import {
   establecerModoEdicion,
@@ -11,7 +15,7 @@ import {
   leerIdOculto,
   leerDatosFormulario,
   bloquearFormulario,
-  mostrarEstadoFormulario
+  mostrarEstadoFormulario,
 } from "../views/formularioView.js";
 
 /**
@@ -34,6 +38,33 @@ import {
  */
 export async function precargarSiEdicion() {
   // TODO (Sprint 5 - Fase 4): Implementar la detección de `?id` y precarga del usuario.
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get("id");
+
+  if (!id) {
+    mostrarEstadoFormulario("Modo creación: no se ha proporcionado un ID.");
+    return;
+  }
+
+  establecerModoEdicion(id);
+  mostrarEstadoFormulario("Modo edición: cargando datos del usuario...");
+  bloquearFormulario(true);
+
+  try {
+    const usuario = await obtenerUsuarioPorId(id);
+    rellenarCamposFormulario(usuario);
+    mostrarEstadoFormulario("Datos del usuario cargados correctamente.");
+  } catch (error) {
+    console.error("Error al precargar el usuario:", error);
+    await informar(
+      "Error",
+      "No se pudo cargar la información del usuario. Redirigiendo a la tabla.",
+      "error",
+    );
+    volverAlListado();
+  } finally {
+    bloquearFormulario(false);
+  }
 }
 
 // Bandera de exclusión mutua para impedir envíos duplicados mientras esperamos respuesta HTTP.
@@ -64,4 +95,56 @@ let guardando = false;
  */
 export async function manejarEnvioFormulario(evento) {
   // TODO (Sprint 5 - Fase 4): Implementar validación HTML5, envío condicional POST/PUT y feedback.
+  evento.preventDefault();
+
+  if (guardando) return;
+
+  const formulario = evento.currentTarget;
+  if (!formulario.checkValidity()) {
+    formulario.reportValidity();
+    return;
+  }
+
+  const id = leerIdOculto();
+  const datosUsuario = leerDatosFormulario();
+  const esEdicion = id !== "";
+
+  guardando = true;
+  bloquearFormulario(true);
+  mostrarEstadoFormulario(
+    esEdicion ? "Guardando cambios..." : "Creando nuevo usuario...",
+  );
+
+  try {
+    if (esEdicion) {
+      await actualizarUsuario(id, datosUsuario);
+      await informar("Éxito", "Usuario actualizado correctamente.", "success");
+    } else {
+      await crearUsuario(datosUsuario);
+      await informar("Éxito", "Usuario creado correctamente.", "success");
+    }
+    volverAlListado();
+  } catch (error) {
+    console.error("Error al guardar el usuario:", error);
+    mostrarEstadoFormulario(
+      "No se pudo completar la operación: " + error.message,
+    );
+    await informar(
+      "Error",
+      "No se pudo completar la operación: " + error.message,
+      "error",
+    );
+  } finally {
+    guardando = false;
+    bloquearFormulario(false);
+  }
+}
+
+function volverAlListado() {
+  const origen = new URLSearchParams(window.location.search).get("origen");
+  if (origen === "promesas" || document.referrer.includes("promesas.html")) {
+    window.location.href = "promesas.html";
+  } else {
+    window.location.href = "tabla.html";
+  }
 }
