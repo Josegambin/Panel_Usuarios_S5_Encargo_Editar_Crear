@@ -46,6 +46,21 @@ export function obtenerUsuarios() {
  */
 export async function obtenerUsuarioPorId(id) {
   // TODO (Sprint 5 - Fase 1): Implementar consulta individual GET /users/{id}.
+
+  const idValido = validarId(id);
+  const respuesta = await solicitar(`${URL_USUARIOS}/${idValido}`);
+
+  const usuario = await respuesta.json();
+
+  if (
+    typeof usuario !== "object" ||
+    usuario === null ||
+    Array.isArray(usuario)
+  ) {
+    throw new Error("Formato de usuario válido.");
+  }
+
+  return usuario;
 }
 
 /**
@@ -62,6 +77,12 @@ export async function obtenerUsuarioPorId(id) {
  */
 export async function crearUsuario(datosUsuario) {
   // TODO (Sprint 5 - Fase 1): Implementar creación de usuario mediante HTTP POST.
+  const respuesta = await solicitar(URL_USUARIOS, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(datosUsuario),
+  });
+  return respuesta.json();
 }
 
 /**
@@ -79,6 +100,13 @@ export async function crearUsuario(datosUsuario) {
  */
 export async function actualizarUsuario(id, datosUsuario) {
   // TODO (Sprint 5 - Fase 1): Implementar actualización de usuario mediante HTTP PUT.
+  const idValido = validarId(id);
+  const respuesta = await solicitar(`${URL_USUARIOS}/${idValido}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(datosUsuario),
+  });
+  return respuesta.json();
 }
 
 /**
